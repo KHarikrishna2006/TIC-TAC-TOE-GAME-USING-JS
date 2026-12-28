@@ -5,14 +5,14 @@ let result="";
 const l=document.querySelectorAll(".btn");
 const disp=document.querySelector(".disp");
 const ini={p1:0,p2:0,dr:0};
-let scores=JSON.parse(localStorage.getItem("scores")) || ini;
+let scores=JSON.parse(localStorage.getItem("scores")) || {...ini};
 let c=0;
 const turn=document.querySelector("#turn");
 const s1=document.querySelector(".scdisp1");
 const s2=document.querySelector(".scdisp2");
 const sd=document.querySelector(".scdispd");
 const updateDisplay=()=>{
-    scores=JSON.parse(localStorage.getItem("scores"))
+    scores=JSON.parse(localStorage.getItem("scores")) || { ...ini };
     console.log(scores)
     s1.innerText=scores.p1;
     s2.innerText=scores.p2;
